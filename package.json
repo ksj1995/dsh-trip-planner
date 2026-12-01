@@ -73,6 +73,8 @@
     "build": "npm --prefix build run build",
     "test": "npm --prefix build run test",
     "check": "npm --prefix build run check",
+    "market:index": "node build/make-index.mjs index.json",
+    "market:check": "node build/check-market-entry.mjs",
     "prepack": "node build/preflight.mjs"
   }
 }
