@@ -20,12 +20,12 @@ const css = arcoCss();
 const wrapper = `(function(){
 var __ARCO_CSS=${JSON.stringify(css)};
 window.__ModuleLoader__.load({
-  id: '@local/travel-planner',
+  id: 'dsh-trip-planner',
   factory: function(require){
     try {
-      if (typeof document !== 'undefined' && !document.querySelector('style[data-plugin="@local/travel-planner-arco"]')) {
+      if (typeof document !== 'undefined' && !document.querySelector('style[data-plugin="dsh-trip-planner-arco"]')) {
         var st = document.createElement('style');
-        st.setAttribute('data-plugin', '@local/travel-planner-arco');
+        st.setAttribute('data-plugin', 'dsh-trip-planner-arco');
         st.textContent = __ARCO_CSS;
         document.head.appendChild(st);
       }

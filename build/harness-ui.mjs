@@ -36,12 +36,12 @@ let factory = null;
 dom.window.__ModuleLoader__ = { load(def) { factory = def.factory; } };
 
 // seed: one profile with a birth month (auto-age path) + one with manual age
-dom.window.localStorage.setItem('@local/travel-planner/profiles', JSON.stringify([
+dom.window.localStorage.setItem('dsh-trip-planner/profiles', JSON.stringify([
   { id: 'seed-1', name: '王阿姨', role: 'parent', birth: '1995-06', age: '', energy: 'low', diet: '少盐', notes: '膝盖不适' },
   { id: 'seed-2', name: '小李', role: 'child', birth: '', age: '9', energy: 'high', diet: '', notes: '喜欢动物' },
 ]));
 // seed the draft: full form incl. the new fields
-dom.window.localStorage.setItem('@local/travel-planner/draft', JSON.stringify({
+dom.window.localStorage.setItem('dsh-trip-planner/draft', JSON.stringify({
   range: ['2026-12-22 00:00:00', '2026-12-26 23:59:59'],
   from: '北京', to: '京都', budget: '8000 元/人',
   tripType: 'hardcore', mainPurpose: 'both',
@@ -183,10 +183,23 @@ await wait(300);
 
 // 6. persistence
 await wait(200);
-const storedProfiles = dom.window.localStorage.getItem('@local/travel-planner/profiles');
-const storedDraft = dom.window.localStorage.getItem('@local/travel-planner/draft');
+const storedProfiles = dom.window.localStorage.getItem('dsh-trip-planner/profiles');
+const storedDraft = dom.window.localStorage.getItem('dsh-trip-planner/draft');
 check('profiles persisted to localStorage', !!storedProfiles && storedProfiles.includes('测试用户'), storedProfiles || 'null');
 check('draft persisted with new fields', !!storedDraft && storedDraft.includes('mustSee') && storedDraft.includes('清水寺'), storedDraft || 'null');
+
+// 6b. legacy storage key migration (pre-rename '@local/travel-planner/*')
+// A fresh profile list with no new-key value must pick up the legacy one.
+dom.window.localStorage.removeItem('dsh-trip-planner/profiles');
+dom.window.localStorage.setItem('@local/travel-planner/profiles', JSON.stringify([
+  { id: 'legacy-1', name: '老档案', role: 'friend', birth: '', age: '40', energy: 'low', diet: '', notes: '' },
+]));
+const root2 = dom.window.document.createElement('div');
+dom.window.document.body.appendChild(root2);
+createRoot(root2).render(React.createElement(slot.component, {}));
+await wait(400);
+const migrated = dom.window.localStorage.getItem('dsh-trip-planner/profiles');
+check('legacy profile key migrated to new key', !!migrated && migrated.includes('老档案'), migrated || 'null');
 
 // 7. submit path
 const applyBtn = byText('button', '应用到对话并生成计划');

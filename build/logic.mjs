@@ -1,7 +1,7 @@
 const SKILL_NAME = 'travel-planner';
-const NS = '@local/travel-planner';
-const DRAFT_KEY = '@local/travel-planner/draft';
-const PROFILES_KEY = '@local/travel-planner/profiles';
+const NS = 'dsh-trip-planner';
+const DRAFT_KEY = 'dsh-trip-planner/draft';
+const PROFILES_KEY = 'dsh-trip-planner/profiles';
 const DICT = {
   zh: {
     sidebarLabel: '旅游', brandBadge: 'AI 旅行规划',
@@ -90,9 +90,25 @@ function effectiveAge(p) {
   return Number.isFinite(manual) && manual > 0 ? manual : null;
 }
 
+/** Read a stored value, migrating the pre-rename key on first sight. */
+function readStored(key) {
+  try {
+    const direct = window.localStorage.getItem(key);
+    if (direct !== null) return direct;
+    const legacyKey = key.replace(/^dsh-trip-planner\//, '@local/travel-planner/');
+    if (legacyKey === key) return null;
+    const legacy = window.localStorage.getItem(legacyKey);
+    if (legacy === null) return null;
+    window.localStorage.setItem(key, legacy);
+    return legacy;
+  } catch (e) {
+    return null;
+  }
+}
+
 function loadProfiles() {
   try {
-    const arr = JSON.parse(window.localStorage.getItem(PROFILES_KEY) || '[]');
+    const arr = JSON.parse(readStored(PROFILES_KEY) || '[]');
     if (!Array.isArray(arr)) return [];
     return arr.filter((p) => p && typeof p.id === 'string' && typeof p.name === 'string').map((p) => ({
       id: p.id, name: p.name,
@@ -129,7 +145,7 @@ function normalizeDraft(obj) {
   out.travelerIds = Array.isArray(obj.travelerIds) ? obj.travelerIds.filter((x) => typeof x === 'string') : [];
   return out;
 }
-function loadDraft() { try { return normalizeDraft(JSON.parse(window.localStorage.getItem(DRAFT_KEY) || 'null')); } catch (e) { return { ...EMPTY, range: ['', ''] }; } }
+function loadDraft() { try { return normalizeDraft(JSON.parse(readStored(DRAFT_KEY) || 'null')); } catch (e) { return { ...EMPTY, range: ['', ''] }; } }
 function saveDraft(f) { try { window.localStorage.setItem(DRAFT_KEY, JSON.stringify(f)); } catch (e) { /* ignore */ } }
 function currentSessionId() {
   try {
