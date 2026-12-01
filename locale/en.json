@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Travel planner",
+    "description": "Configure a trip in a dedicated panel and apply it to the conversation to generate a detailed travel plan. Open it from the travel icon in the left sidebar. The left column holds the travel window (start and end, each with date and time down to the second, defaulting to 00:00:00 and 23:59:59), travelers, departure, destination, budget, travel type (relaxed / hardcore), main purpose (sights / food / sights+food balanced), must-visit sights and must-eat food; the right column keeps traveler profiles (name, relation, birth year-month, age, energy level, dietary notes) that you tick to include as companions, with the traveler count following the selection. Age is computed from the birth year-month when given, and can be entered manually when it is not. Click Apply to conversation to send the parameters and selected profiles as a new message in the active conversation; the agent then loads the travel-planner planning standard, which starts a model request and consumes tokens. Profiles and parameters are kept only in your browser. Turning the plugin off removes the sidebar entry and the panel.",
+    "detail": "docs/DETAIL.md"
+  }
+}

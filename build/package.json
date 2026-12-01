@@ -1,0 +1,26 @@
+{
+  "name": "dsh-trip-planner-build",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Build pipeline for the dsh-trip-planner client bundle (Arco Design + React, bundled against the host React).",
+  "scripts": {
+    "build": "node build-client.mjs",
+    "bundle": "esbuild entry.jsx --bundle --format=cjs --platform=browser --target=chrome110 --jsx=transform --external:react --external:react-dom --external:react-dom/client --external:react-dom/server --external:react/jsx-runtime --external:react/jsx-dev-runtime --minify --outfile=arco.bundle.cjs && node build-client.mjs",
+    "lint": "eslint entry.jsx logic.mjs --no-config-lookup --config eslint.config.mjs --rule \"{\\\"no-unused-vars\\\":\\\"off\\\"}\"",
+    "test": "node test-logic.mjs && node harness-ui.mjs",
+    "check": "npm run lint && npm test && node check.mjs"
+  },
+  "dependencies": {
+    "@arco-design/web-react": "2.66.19",
+    "jsdom": "^31.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "esbuild": "0.25.0",
+    "eslint": "^9.39.4",
+    "globals": "^17.14.0"
+  }
+}

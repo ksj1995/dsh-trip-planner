@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="Travel planning illustration">
+  <defs>
+    <linearGradient id="tv-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dceafc"/>
+      <stop offset="1" stop-color="#f4f9ff"/>
+    </linearGradient>
+    <linearGradient id="tv-hill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fc7b6"/>
+      <stop offset="1" stop-color="#5fa899"/>
+    </linearGradient>
+    <linearGradient id="tv-hill2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6fb7c9"/>
+      <stop offset="1" stop-color="#4594b0"/>
+    </linearGradient>
+    <linearGradient id="tv-case" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0a04b"/>
+      <stop offset="1" stop-color="#e07a2f"/>
+    </linearGradient>
+    <clipPath id="tv-frame">
+      <rect x="0" y="0" width="640" height="300" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#tv-frame)">
+    <rect x="0" y="0" width="640" height="300" fill="url(#tv-sky)"/>
+
+    <!-- sun -->
+    <circle cx="512" cy="86" r="34" fill="#ffd479"/>
+    <circle cx="512" cy="86" r="50" fill="#ffd479" opacity="0.22"/>
+
+    <!-- clouds -->
+    <g fill="#ffffff" opacity="0.9">
+      <ellipse cx="128" cy="70" rx="34" ry="14"/>
+      <ellipse cx="156" cy="64" rx="26" ry="12"/>
+      <ellipse cx="356" cy="54" rx="30" ry="12"/>
+      <ellipse cx="382" cy="49" rx="22" ry="10"/>
+    </g>
+
+    <!-- distant hills -->
+    <path d="M0 214 C 90 150 150 150 232 206 C 300 250 330 200 400 190 C 470 180 520 216 640 196 L640 300 L0 300 Z" fill="url(#tv-hill2)" opacity="0.55"/>
+    <path d="M0 240 C 110 190 180 200 270 236 C 340 264 380 226 470 224 C 540 222 590 244 640 236 L640 300 L0 300 Z" fill="url(#tv-hill)"/>
+
+    <!-- road -->
+    <path d="M250 300 C 300 262 330 250 372 244 L392 244 C 360 258 340 274 320 300 Z" fill="#e9e2d0"/>
+    <g stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 16">
+      <path d="M300 300 C 336 268 356 258 386 250" fill="none"/>
+    </g>
+
+    <!-- location pin -->
+    <g transform="translate(392 150)">
+      <path d="M0 -46 C 26 -46 46 -26 46 0 C 46 32 0 78 0 78 C 0 78 -46 32 -46 0 C -46 -26 -26 -46 0 -46 Z" fill="#e0554f"/>
+      <circle cx="0" cy="0" r="17" fill="#ffffff"/>
+    </g>
+
+    <!-- suitcase -->
+    <g transform="translate(150 176)">
+      <rect x="-52" y="-12" width="104" height="86" rx="14" fill="url(#tv-case)"/>
+      <rect x="-52" y="-12" width="104" height="86" rx="14" fill="none" stroke="#c96a22" stroke-width="4"/>
+      <rect x="-16" y="-30" width="32" height="20" rx="8" fill="none" stroke="#c96a22" stroke-width="8"/>
+      <rect x="-6" y="-6" width="12" height="74" rx="4" fill="#ffffff" opacity="0.55"/>
+      <circle cx="-36" cy="82" r="9" fill="#5a4230"/>
+      <circle cx="36" cy="82" r="9" fill="#5a4230"/>
+    </g>
+
+    <!-- small plane trail -->
+    <path d="M78 118 C 150 96 220 108 268 118" fill="none" stroke="#7fb0de" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round"/>
+    <g transform="translate(268 118) rotate(-14)">
+      <path d="M0 0 L40 6 L0 12 L12 6 Z" fill="#5f8fc4"/>
+    </g>
+  </g>
+</svg>

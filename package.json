@@ -1,0 +1,78 @@
+{
+  "name": "dsh-trip-planner",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Travel planner for DeepSeek Harness: configure the travel window, trip type, purpose, must-visit sights, must-eat food and traveler profiles in a left-sidebar panel, then apply them to the conversation, where the bundled travel-planner skill generates the itinerary in a fixed plan format.",
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "travel",
+    "trip-planner",
+    "itinerary",
+    "arco-design"
+  ],
+  "author": "ksj1995",
+  "homepage": "https://github.com/ksj1995/dsh-trip-planner#readme",
+  "bugs": {
+    "url": "https://github.com/ksj1995/dsh-trip-planner/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ksj1995/dsh-trip-planner.git"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./skills/*": "./skills/*"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "skills",
+    "docs",
+    "icon.svg"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    },
+    "compatibility": {
+      "dshReleases": {
+        "0.2.0-rc.2+": "compatible",
+        "0.2.1-rc.2+": "compatible",
+        "0.2.2-rc.1+": "compatible",
+        "0.2.2-rc.3+": "compatible"
+      }
+    }
+  },
+  "scripts": {
+    "build": "npm --prefix build run build",
+    "test": "npm --prefix build run test",
+    "check": "npm --prefix build run check",
+    "prepack": "node build/preflight.mjs"
+  }
+}
