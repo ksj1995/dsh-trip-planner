@@ -26,3 +26,7 @@ iconpage.html
 
 # release tarballs (built by the release pipeline)
 *.tgz
+
+# stray scratch files
+pub.txt
+*.log
