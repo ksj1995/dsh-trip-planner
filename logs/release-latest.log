@@ -1,5 +1,5 @@
 
-added 146 packages, and audited 147 packages in 3s
+added 146 packages, and audited 147 packages in 4s
 
 26 packages are looking for funding
   run `npm fund` for details
@@ -12,7 +12,7 @@ found 0 vulnerabilities
 
   arco.bundle.cjs  402.0kb
 
-⚡ Done in 164ms
+⚡ Done in 205ms
 client.js written: 979591 bytes (css 567192 | bundle 411668 )
 
 > dsh-trip-planner-build@1.0.0 lint
@@ -239,7 +239,7 @@ npm notice 66B cordis.patch.yml
 npm notice 66B docs/DETAIL.md
 npm notice 59B docs/DETAIL.zh.md
 npm notice 3.2kB docs/preview.svg
-npm notice 3.6kB docs/RELEASING.md
+npm notice 3.7kB docs/RELEASING.md
 npm notice 90.0kB docs/screenshot.png
 npm notice 1.0kB icon.svg
 npm notice 2.2kB index.js
@@ -254,22 +254,27 @@ npm notice version: 1.0.1
 npm notice filename: dsh-trip-planner-1.0.1.tgz
 npm notice package size: 285.0 kB
 npm notice unpacked size: 1.1 MB
-npm notice shasum: 6d7083fe57af1a689b8f6b50dc53d06606b6bcdf
-npm notice integrity: sha512-UGfL2wirkGa+e[...]NXtzMYlG176TQ==
+npm notice shasum: 2cca30753acdee725eee825bf8a887da65780c60
+npm notice integrity: sha512-6GW7Xe5ieC47T[...]cNYc7a8oBeW0Q==
 npm notice total files: 17
 npm notice
 dsh-trip-planner-1.0.1.tgz
-release -> main: HTTP 403
+release -> main: pull request HTTP 403
 {
   "message": "GitHub Actions is not permitted to create or approve pull requests.",
   "documentation_url": "https://docs.github.com/rest/pulls/pulls#create-a-pull-request",
   "status": "403"
 }
 
-release -> develop: HTTP 403
+release -> main: updating the branch directly instead
+To https://github.com/ksj1995/dsh-trip-planner
+   4ec7ec9..14edf17  HEAD -> main
+release -> develop: pull request HTTP 403
 {
   "message": "GitHub Actions is not permitted to create or approve pull requests.",
   "documentation_url": "https://docs.github.com/rest/pulls/pulls#create-a-pull-request",
   "status": "403"
 }
 
+release -> develop: updating the branch directly instead
+Everything up-to-date
