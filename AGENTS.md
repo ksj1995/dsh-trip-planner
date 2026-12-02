@@ -140,8 +140,14 @@ git push origin release
 
 The pipeline then runs: install → rebuild → verify the committed bundle →
 lint → test → preflight → pack → tag → GitHub Release with the `.tgz` →
-open the sync pull requests into `main` and `develop` → record the release
-time → regenerate the marketplace index → publish the build log.
+sync `main` and `develop` → record the release time → regenerate the
+marketplace index → publish the build log.
+
+The sync step prefers a pull request, but that needs the repository setting
+**Allow GitHub Actions to create and approve pull requests** (Settings →
+Actions → General → Workflow permissions). While that setting is off, the
+API answers 403 and the pipeline updates the branches directly instead.
+Either way the two branches end up on the released commit.
 
 npm publishing exists but is **off by default** — the plugin ships through
 GitHub, and the release tarball is the installable artifact. The npm step

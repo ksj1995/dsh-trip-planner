@@ -51,7 +51,9 @@ The pipeline then:
 3. lints, tests, preflights and packs the package
 4. creates the annotated tag `v<version>` and pushes it
 5. creates the GitHub release with the `.tgz` attached
-6. syncs `main` and `develop` with the released code
+6. syncs `main` and `develop` with the released code — it opens a pull
+   request when the repository allows the Actions token to do so, and pushes
+   the branches directly otherwise
 7. records the release time, regenerates the marketplace index from it and
    commits the index to the `market-index` branch
 8. publishes the build log to the `ci-logs` branch
