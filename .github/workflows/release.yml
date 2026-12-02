@@ -38,10 +38,10 @@ jobs:
           cache-dependency-path: build/package-lock.json
 
       - name: Install build dependencies
-        run: npm ci --prefix build
+        run: npm ci --prefix build 2>&1 | tee -a ci-latest.log
 
       - name: Build the client bundle
-        run: npm run bundle --prefix build
+        run: npm run bundle --prefix build 2>&1 | tee -a ci-latest.log
 
       - name: Verify the committed bundle matches the build
         run: |
@@ -49,18 +49,19 @@ jobs:
             echo "::error::client.js differs from a fresh build."
             echo "Run 'npm run bundle' in build/ and commit the result."
             git --no-pager diff --stat -- client.js
+            git --no-pager diff -- client.js | head -40
             exit 1
           fi
           echo "client.js is up to date with its sources."
 
       - name: Lint
-        run: npm run lint --prefix build
+        run: npm run lint --prefix build 2>&1 | tee -a ci-latest.log
 
       - name: Test
-        run: npm test --prefix build
+        run: npm test --prefix build 2>&1 | tee -a ci-latest.log
 
       - name: Preflight the package
-        run: node build/preflight.mjs
+        run: node build/preflight.mjs 2>&1 | tee -a ci-latest.log
 
       - name: Pack
         run: npm pack
@@ -106,15 +107,45 @@ jobs:
           set -euo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          BRANCH="market-index"
-          git fetch origin "$BRANCH" || true
-          git checkout -B "$BRANCH"
+          # Keep a copy outside the repository: the checkout below replaces the
+          # working tree with the market-index branch.
+          cp index.json "$RUNNER_TEMP/index.json"
+          git fetch origin market-index 2>/dev/null || true
+          if git show-ref --verify --quiet refs/remotes/origin/market-index; then
+            git checkout -B market-index origin/market-index
+          else
+            git checkout -B market-index
+          fi
           mkdir -p index
-          cp index.json index/index.json
+          cp "$RUNNER_TEMP/index.json" index/index.json
           git add index/index.json
           if git diff --cached --quiet; then
             echo "Marketplace index unchanged."
           else
             git commit -m "chore: refresh the marketplace index"
-            git push origin "$BRANCH"
+            git push origin market-index
           fi
+
+      # The log is committed to the `ci-logs` branch so a failure can be read
+      # from a plain https URL, without the GitHub API.
+      - name: Publish the build log
+        if: ${{ always() }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin ci-logs 2>/dev/null || true
+          if git show-ref --verify --quiet refs/remotes/origin/ci-logs; then
+            git checkout -B ci-logs origin/ci-logs
+          else
+            git checkout -B ci-logs
+          fi
+          mkdir -p logs
+          cp ci-latest.log logs/release-latest.log 2>/dev/null || echo "no log captured" > logs/release-latest.log
+          {
+            echo "commit: ${{ github.sha }}"
+            echo "result: ${{ job.conclusion }}"
+            echo "date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } > logs/release-meta.txt
+          git add --force logs/release-latest.log logs/release-meta.txt
+          git commit -m "chore: release log for ${{ github.sha }}" || true
+          git push origin ci-logs --force || echo "::warning::could not push the release log"
