@@ -23,3 +23,6 @@ docs/preview.html
 docs/preview.bundle.js
 docs/server.mjs
 iconpage.html
+
+# release tarballs (built by the release pipeline)
+*.tgz
