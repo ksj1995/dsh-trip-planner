@@ -102,7 +102,7 @@ develop ──── feature work lands here ────┐
    ▼                                     ▼
 release ──── push here to publish ───> tag + GitHub Release + market index
    │
-   └── after the release, the pipeline opens pull requests into `main` and `develop`
+   └── after the release, the pipeline syncs `main` and `develop`
 ```
 
 | Branch | Holds | Pushing here |
@@ -116,7 +116,8 @@ Two more branches are written by the pipeline, never by hand:
 | Branch | Content |
 | --- | --- |
 | `market-index` | The generated format-1 index, at `index/index.json`. |
-| `ci-logs` | The build log, readable without the GitHub API. |
+| `ci-logs` | The CI build log, readable without the GitHub API. |
+| `release-logs` | The release build log, readable without the GitHub API. |
 
 ---
 

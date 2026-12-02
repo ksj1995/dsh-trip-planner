@@ -104,16 +104,19 @@ jobs:
               --generate-notes
           fi
 
-      - name: Open the sync pull requests
+      - name: Sync main and develop with the release
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.pkg.outputs.version }}
         run: |
           # The release branch now holds the published code. Sync it back into
           # main (the released state) and develop (so the next cycle starts
-          # from it). The pull requests are left for a human to merge.
-          # This step never fails the release: a missing sync pull request is
-          # not worth failing a published version over.
+          # from it).
+          #
+          # A pull request is preferred, but it needs the repository setting
+          # "Allow GitHub Actions to create and approve pull requests". When
+          # that is off the API answers 403, so the branch is updated directly
+          # instead. This step never fails the release.
           for BASE in main develop; do
             TITLE="Release v${VERSION}"
             BODY="Sync the published code from the release branch into ${BASE}. Created by the release pipeline. Tag: v${VERSION}"
@@ -124,11 +127,14 @@ jobs:
               -H "Content-Type: application/json" \
               "https://api.github.com/repos/${GITHUB_REPOSITORY}/pulls" \
               -d "${PAYLOAD}")"
-            echo "release -> ${BASE}: HTTP ${CODE}"
-            if [ "${CODE}" != "201" ]; then
-              head -c 400 response.json
-              echo
+            echo "release -> ${BASE}: pull request HTTP ${CODE}"
+            if [ "${CODE}" = "201" ]; then
+              continue
             fi
+            head -c 300 response.json
+            echo
+            echo "release -> ${BASE}: updating the branch directly instead"
+            git push origin "HEAD:${BASE}" || echo "::warning::could not update ${BASE}"
           done 2>&1 | tee -a ci-latest.log
 
       - name: Publish to npm

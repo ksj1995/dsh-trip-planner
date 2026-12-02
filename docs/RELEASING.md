@@ -24,7 +24,8 @@ Two branches are written by the pipeline, never by hand:
 | Branch | Content |
 | --- | --- |
 | `market-index` | The generated format-1 index, at `index/index.json`. |
-| `ci-logs` | The build log, readable without the GitHub API. |
+| `ci-logs` | The CI build log, readable without the GitHub API. |
+| `release-logs` | The release build log, readable without the GitHub API. |
 
 ## Releasing
 
@@ -50,8 +51,7 @@ The pipeline then:
 3. lints, tests, preflights and packs the package
 4. creates the annotated tag `v<version>` and pushes it
 5. creates the GitHub release with the `.tgz` attached
-6. opens pull requests from `release` into `main` and `develop` — merge them
-   to close the cycle
+6. syncs `main` and `develop` with the released code
 7. records the release time, regenerates the marketplace index from it and
    commits the index to the `market-index` branch
 8. publishes the build log to the `ci-logs` branch
@@ -63,7 +63,7 @@ URL without the GitHub API:
 
 ```
 https://raw.githubusercontent.com/ksj1995/dsh-trip-planner/ci-logs/logs/ci-latest.log
-https://raw.githubusercontent.com/ksj1995/dsh-trip-planner/ci-logs/logs/release-latest.log
+https://raw.githubusercontent.com/ksj1995/dsh-trip-planner/release-logs/logs/release-latest.log
 ```
 
 ## npm publishing (optional, off by default)
