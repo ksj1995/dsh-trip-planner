@@ -176,16 +176,20 @@ jobs:
 
       # The log is committed to the `ci-logs` branch so a failure can be read
       # from a plain https URL, without the GitHub API.
+      # The log is committed to a branch of its own. The CI workflow uses
+      # "ci-logs"; sharing one branch between both workflows made them
+      # overwrite each other, because a force push discards the other
+      # workflow's commit.
       - name: Publish the build log
         if: ${{ always() }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin ci-logs 2>/dev/null || true
-          if git show-ref --verify --quiet refs/remotes/origin/ci-logs; then
-            git checkout -B ci-logs origin/ci-logs
+          git fetch origin release-logs 2>/dev/null || true
+          if git show-ref --verify --quiet refs/remotes/origin/release-logs; then
+            git checkout -B release-logs origin/release-logs
           else
-            git checkout -B ci-logs
+            git checkout -B release-logs
           fi
           mkdir -p logs
           cp ci-latest.log logs/release-latest.log 2>/dev/null || echo "no log captured" > logs/release-latest.log
@@ -196,4 +200,4 @@ jobs:
           } > logs/release-meta.txt
           git add --force logs/release-latest.log logs/release-meta.txt
           git commit -m "chore: release log for ${{ github.sha }}" || true
-          git push origin ci-logs --force || echo "::warning::could not push the release log"
+          git push origin release-logs || echo "::warning::could not push the release log"

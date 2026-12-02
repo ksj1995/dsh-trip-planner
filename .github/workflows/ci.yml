@@ -62,7 +62,9 @@ jobs:
         run: npm pack --dry-run 2>&1 | tee -a ci-latest.log
 
       # The log is committed to the `ci-logs` branch so a failure can be read
-      # from a plain https URL, without the GitHub API.
+      # from a plain https URL, without the GitHub API. The release workflow
+      # publishes to `release-logs`; the two must not share a branch, or a
+      # force push would discard the other workflow's commit.
       - name: Publish the build log
         if: ${{ always() }}
         run: |
@@ -86,4 +88,4 @@ jobs:
           } > logs/ci-meta.txt
           git add --force logs/ci-latest.log logs/ci-meta.txt
           git commit -m "chore: CI log for ${{ github.sha }}" || true
-          git push origin ci-logs --force || echo "::warning::could not push the CI log"
+          git push origin ci-logs || echo "::warning::could not push the CI log"
