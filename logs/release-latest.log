@@ -12,7 +12,7 @@ found 0 vulnerabilities
 
   arco.bundle.cjs  402.0kb
 
-⚡ Done in 122ms
+⚡ Done in 106ms
 client.js written: 979591 bytes (css 567192 | bundle 411668 )
 
 > dsh-trip-planner-build@1.0.0 lint
@@ -188,3 +188,74 @@ ok    icon is svg
 ok    icon under 256 KiB
 
 ✅ preflight passed
+
+> dsh-trip-planner@1.0.0 prepack
+> node build/preflight.mjs
+
+ok    package name is publishable
+ok    no private flag
+ok    license declared
+ok    repository declared
+ok    publishConfig registry is npmjs
+ok    engines.dsh declared
+ok    dsh.bundle.patch declared
+ok    dsh.client declared
+ok    packaged file exists: index.js
+ok    packaged file exists: client.js
+ok    packaged file exists: cordis.patch.yml
+ok    packaged glob matches files: locale/*.json
+ok    packaged file exists: skills
+ok    packaged file exists: docs
+ok    packaged file exists: icon.svg
+ok    packaged file exists: index.json
+ok    export resolves: .
+ok    export resolves: ./client
+ok    export resolves: ./locale/*.json
+ok    export resolves: ./icon
+ok    export resolves: ./skills/*
+ok    syntax valid: index.js
+ok    syntax valid: client.js
+ok    locale en has meta.title
+ok    locale en has meta.description
+ok    locale en detail doc exists
+ok    locale zh has meta.title
+ok    locale zh has meta.description
+ok    locale zh detail doc exists
+ok    skill body present
+ok    skill body is non-empty
+ok    icon present
+ok    icon is svg
+ok    icon under 256 KiB
+
+✅ preflight passed
+npm notice
+npm notice 📦  dsh-trip-planner@1.0.0
+npm notice Tarball Contents
+npm notice 1.1kB LICENSE
+npm notice 4.4kB README.md
+npm notice 4.1kB README.zh.md
+npm notice 979.6kB client.js
+npm notice 66B cordis.patch.yml
+npm notice 66B docs/DETAIL.md
+npm notice 59B docs/DETAIL.zh.md
+npm notice 3.2kB docs/preview.svg
+npm notice 2.3kB docs/RELEASING.md
+npm notice 90.0kB docs/screenshot.png
+npm notice 1.0kB icon.svg
+npm notice 2.2kB index.js
+npm notice 2.2kB index.json
+npm notice 1.2kB locale/en.json
+npm notice 1.1kB locale/zh.json
+npm notice 2.2kB package.json
+npm notice 12.8kB skills/travel-planner.md
+npm notice Tarball Details
+npm notice name: dsh-trip-planner
+npm notice version: 1.0.0
+npm notice filename: dsh-trip-planner-1.0.0.tgz
+npm notice package size: 283.9 kB
+npm notice unpacked size: 1.1 MB
+npm notice shasum: 2b922d63d8962a1181d1bcf376f6da3b43a38788
+npm notice integrity: sha512-STpE40sL0Srnd[...]PIflI+pr2F5iw==
+npm notice total files: 17
+npm notice
+dsh-trip-planner-1.0.0.tgz
