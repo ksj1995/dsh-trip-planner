@@ -9,6 +9,27 @@ and the project uses [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [1.0.1] - 2026-12-02
+
+Tooling and documentation only; the plugin itself is unchanged.
+
+### Added
+
+- `AGENTS.md` describing the layout, the commands, the branching model and
+  the rules that must not be broken.
+- `CHANGELOG.md`.
+- A `develop` branch for day-to-day work; `release` publishes and `main`
+  holds the released code.
+- The release pipeline opens sync pull requests from `release` into `main`
+  and `develop` after publishing.
+
+### Changed
+
+- The marketplace index takes its publish time from the release pipeline
+  instead of asking the npm registry.
+- The build log is published to the `ci-logs` branch, so a failed run can be
+  read without the GitHub API.
+
 ## [1.0.0] - 2026-12-02
 
 First public release.
@@ -42,5 +63,6 @@ First public release.
 - The package was renamed to `dsh-trip-planner`; storage keys under the old
   `@local/travel-planner` name are migrated automatically on first read.
 
-[Unreleased]: https://github.com/ksj1995/dsh-trip-planner/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/ksj1995/dsh-trip-planner/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/ksj1995/dsh-trip-planner/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/ksj1995/dsh-trip-planner/releases/tag/v1.0.0
