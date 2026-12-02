@@ -29,6 +29,11 @@ jobs:
         with:
           fetch-depth: 0 # tags and history are needed for tagging
 
+      - name: Configure the git identity
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
@@ -64,7 +69,7 @@ jobs:
         run: node build/preflight.mjs 2>&1 | tee -a ci-latest.log
 
       - name: Pack
-        run: npm pack
+        run: npm pack 2>&1 | tee -a ci-latest.log
 
       - name: Read the version
         id: pkg
