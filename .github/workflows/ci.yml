@@ -27,31 +27,55 @@ jobs:
           cache-dependency-path: build/package-lock.json
 
       - name: Install build dependencies
-        run: npm ci --prefix build
+        run: npm ci --prefix build 2>&1 | tee -a ci-latest.log
 
       - name: Build the client bundle
-        run: npm run bundle --prefix build
+        run: npm run bundle --prefix build 2>&1 | tee -a ci-latest.log
 
       - name: Verify the committed bundle matches the build
         run: |
           if ! git diff --quiet -- client.js; then
             echo "::error::client.js differs from a fresh build."
+            echo "Run 'npm run bundle' in build/ and commit the result."
             git --no-pager diff --stat -- client.js
+            git --no-pager diff -- client.js | head -40
             exit 1
           fi
           echo "client.js is up to date with its sources."
 
       - name: Lint
-        run: npm run lint --prefix build
+        run: npm run lint --prefix build 2>&1 | tee -a ci-latest.log
 
       - name: Test
-        run: npm test --prefix build
+        run: npm test --prefix build 2>&1 | tee -a ci-latest.log
 
       - name: Preflight the package
-        run: node build/preflight.mjs
+        run: node build/preflight.mjs 2>&1 | tee -a ci-latest.log
 
       - name: Validate the marketplace entry
-        run: node build/check-market-entry.mjs
+        run: node build/check-market-entry.mjs 2>&1 | tee -a ci-latest.log
 
       - name: Pack
-        run: npm pack --dry-run
+        run: npm pack --dry-run 2>&1 | tee -a ci-latest.log
+
+      # The log is committed to the `ci-logs` branch so a failure can be read
+      # without the GitHub API (for example from a plain https URL).
+      - name: Publish the build log
+        if: ${{ always() }}
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p logs
+          cp ci-latest.log logs/ci-latest.log 2>/dev/null || echo "no log captured" > logs/ci-latest.log
+          {
+            echo "commit: ${{ github.sha }}"
+            echo "branch: ${{ github.ref_name }}"
+            echo "result: ${{ job.status }}"
+            echo "date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } > logs/ci-meta.txt
+          git fetch origin ci-logs 2>/dev/null || true
+          git checkout -B ci-logs origin/ci-logs 2>/dev/null || git checkout -B ci-logs
+          git add --force logs/ci-latest.log logs/ci-meta.txt
+          git commit -m "chore: CI log for ${{ github.sha }}" || true
+          git push origin ci-logs --force

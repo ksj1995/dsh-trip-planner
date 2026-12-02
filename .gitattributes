@@ -1,0 +1,18 @@
+# Normalize line endings in the repository.
+#
+# The client bundle is a build artifact that CI rebuilds and compares byte for
+# byte. If the committed file carried CRLF while a Linux runner rebuilds it
+# with LF, that comparison fails on every push. Pinning LF everywhere keeps
+# the checkout and the build output identical on every platform.
+* text=auto eol=lf
+
+# Binaries stay untouched.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.tgz binary
+*.zip binary
+*.pdf binary
