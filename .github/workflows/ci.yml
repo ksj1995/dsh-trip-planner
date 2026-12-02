@@ -1,0 +1,57 @@
+name: ci
+
+# Verify every push and pull request before it reaches a release branch.
+on:
+  push:
+    branches: [main, release]
+  pull_request:
+    branches: [main, release]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build and test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: build/package-lock.json
+
+      - name: Install build dependencies
+        run: npm ci --prefix build
+
+      - name: Build the client bundle
+        run: npm run bundle --prefix build
+
+      - name: Verify the committed bundle matches the build
+        run: |
+          if ! git diff --quiet -- client.js; then
+            echo "::error::client.js differs from a fresh build."
+            git --no-pager diff --stat -- client.js
+            exit 1
+          fi
+          echo "client.js is up to date with its sources."
+
+      - name: Lint
+        run: npm run lint --prefix build
+
+      - name: Test
+        run: npm test --prefix build
+
+      - name: Preflight the package
+        run: node build/preflight.mjs
+
+      - name: Validate the marketplace entry
+        run: node build/check-market-entry.mjs
+
+      - name: Pack
+        run: npm pack --dry-run

@@ -23,10 +23,21 @@ const repoUrl = pkg.repository.url.replace(/^git\+/, '').replace(/\.git$/, '');
 const iconUrl = 'https://raw.githubusercontent.com/ksj1995/dsh-trip-planner/main/assets/icon-180.png';
 
 // The npm publish time, refreshed after each release.
+const fromRegistry = process.argv.includes('--from-registry');
 let publishTimestamp = Number(process.env.PUBLISH_TIMESTAMP || 0);
 if (!publishTimestamp) {
   const stampFile = path.join(root, 'build', '.publish-timestamp');
   if (fs.existsSync(stampFile)) publishTimestamp = Number(fs.readFileSync(stampFile, 'utf8').trim());
+}
+if (!publishTimestamp && fromRegistry) {
+  // Read the real publish time of this version from the npm registry.
+  const res = await fetch(`https://registry.npmjs.org/${pkg.name}`);
+  if (res.ok) {
+    const packument = await res.json();
+    const times = packument.time || {};
+    const stamp = times[pkg.version];
+    if (stamp) publishTimestamp = Math.floor(new Date(stamp).getTime() / 1000);
+  }
 }
 if (!publishTimestamp) {
   console.warn('! no publish timestamp yet — set PUBLISH_TIMESTAMP or write build/.publish-timestamp after npm publish');

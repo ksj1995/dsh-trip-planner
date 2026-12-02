@@ -40,7 +40,8 @@
     "locale/*.json",
     "skills",
     "docs",
-    "icon.svg"
+    "icon.svg",
+    "index.json"
   ],
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
