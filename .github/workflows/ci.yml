@@ -68,20 +68,22 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p logs
-          cp ci-latest.log logs/ci-latest.log 2>/dev/null || echo "no log captured" > logs/ci-latest.log
-          {
-            echo "commit: ${{ github.sha }}"
-            echo "branch: ${{ github.ref_name }}"
-            echo "result: ${{ job.status }}"
-            echo "date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          } > logs/ci-meta.txt
           git fetch origin ci-logs 2>/dev/null || true
           if git show-ref --verify --quiet refs/remotes/origin/ci-logs; then
             git checkout -B ci-logs origin/ci-logs
           else
             git checkout -B ci-logs
           fi
+          # Write the log after the checkout, otherwise the files already
+          # committed on the branch would overwrite the fresh ones.
+          mkdir -p logs
+          cp ci-latest.log logs/ci-latest.log 2>/dev/null || echo "no log captured" > logs/ci-latest.log
+          {
+            echo "commit: ${{ github.sha }}"
+            echo "branch: ${{ github.ref_name }}"
+            echo "result: ${{ job.conclusion }}"
+            echo "date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } > logs/ci-meta.txt
           git add --force logs/ci-latest.log logs/ci-meta.txt
           git commit -m "chore: CI log for ${{ github.sha }}" || true
           git push origin ci-logs --force || echo "::warning::could not push the CI log"
