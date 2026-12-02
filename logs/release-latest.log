@@ -1,0 +1,190 @@
+
+added 146 packages, and audited 147 packages in 2s
+
+26 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+> dsh-trip-planner-build@1.0.0 bundle
+> esbuild entry.jsx --bundle --format=cjs --platform=browser --target=chrome110 --jsx=transform --external:react --external:react-dom --external:react-dom/client --external:react-dom/server --external:react/jsx-runtime --external:react/jsx-dev-runtime --minify --outfile=arco.bundle.cjs && node build-client.mjs
+
+
+  arco.bundle.cjs  402.0kb
+
+⚡ Done in 122ms
+client.js written: 979591 bytes (css 567192 | bundle 411668 )
+
+> dsh-trip-planner-build@1.0.0 lint
+> eslint entry.jsx logic.mjs --no-config-lookup --config eslint.config.mjs --rule "{\"no-unused-vars\":\"off\"}"
+
+
+> dsh-trip-planner-build@1.0.0 test
+> node test-logic.mjs && node harness-ui.mjs
+
+ok   start without time -> 00:00:00 => "2026-12-22 00:00:00"
+ok   end without time -> 23:59:59 => "2026-12-26 23:59:59"
+ok   explicit time kept => "2026-12-22 08:30:00"
+ok   explicit end time kept => "2026-12-26 23:59:59"
+ok   empty stays empty => ""
+ok   age from birth month => 32
+ok   no birth -> null age => null
+ok   manual age used when no birth => 31
+ok   birth wins over manual age => 32
+
+----- PROMPT -----
+请先调用 `travel-planner` skill，并严格按照该 skill 中的「分模块规划」与「输出格式规范」完成本次规划。
+
+本次表单参数：
+- 出行人数：2 人
+- 出行时间区间：开始 2026-12-22 00:00:00，结束 2026-12-26 23:59:59
+- 出发地点：北京
+- 目的地：京都
+- 预算：8000 元/人
+- 旅游类型：特种兵
+- 主要目的（偏向）：景+吃（均衡）
+- 必去的景点：清水寺、伏见稻荷大社
+- 想吃的食物：汤豆腐、鳗鱼饭
+- 出游人员档案：
+    · 张先生（本人，32 岁，活力值：高，饮食：不吃辣，摄影爱好者）
+    · 李女士（配偶，31 岁，活力值：正常，饮食：少吃辛辣）
+
+执行要求：
+1. 天数由上述时间区间推算，不要另行询问用户；全部行程必须排在区间内。
+2. 旅游类型决定整体节奏：休闲=悠闲游，特种兵=早起晚归、多点覆盖；档案活力值只在此基础上微调个体强度（活力高可多排一个点，活力低需减少步行并加午休）。
+3. 主要目的决定每日重点配比：景点=每半天至少一个景点并压缩用餐时间；美食=每天安排正餐与小吃穿插并适度压缩景点；景+吃（均衡）=上午景点、午间美食为主轴。
+4. 必去的景点必须全部排入行程（可与其它景点做取舍提示，但必去点不可删），并优先安排在动线上。
+5. 想吃的食物必须写进具体餐次的推荐里；饮食忌口必须落实到每一餐。
+6. 严格按 skill 规定的固定结构输出：行程概要 → 每日行程表格 → 六张附表 → 结尾提醒。
+7. 用中文回答，并按输出规范使用完整表格与图标。
+------------------
+
+ok   prompt contains: travel-planner
+ok   prompt contains: 出行时间区间
+ok   prompt contains: 开始 2026-12-22 00:00:00
+ok   prompt contains: 结束 2026-12-26 23:59:59
+ok   prompt contains: 出行人数：2 人
+ok   prompt contains: 张先生
+ok   prompt contains: 李女士
+ok   prompt contains: 活力值：高
+ok   prompt contains: 活力值：正常
+ok   prompt contains: 32 岁
+ok   prompt contains: 31 岁
+ok   prompt contains: 不吃辣
+ok   prompt contains: 8000 元/人
+ok   prompt contains: 天数由上述时间区间推算
+ok   prompt contains: 旅游类型：特种兵
+ok   prompt contains: 主要目的（偏向）：景+吃（均衡）
+ok   prompt contains: 必去的景点：清水寺、伏见稻荷大社
+ok   prompt contains: 想吃的食物：汤豆腐、鳗鱼饭
+ok   prompt excludes: 出行方式
+ok   prompt excludes: 旅行偏好
+ok   prompt excludes: 特别说明
+ok   prompt excludes: 行程天数
+ok   prompt contains: 旅游类型：休闲
+ok   prompt contains: 主要目的（偏向）：景点
+ok   prompt contains: 主要目的（偏向）：美食
+ok   english prompt contains: Travelers: 1
+ok   english prompt contains: Travel window: start 2026-12-22 00:00:00
+ok   english prompt contains: Travel type: Hardcore
+ok   english prompt contains: Must-visit sights: Kiyomizu-dera
+ok   english prompt contains: energy: High
+ok   english prompt contains: Beijing
+ok   english prompt contains: Kyoto
+ok   english prompt excludes Chinese labels
+
+ALL TESTS PASSED
+Warning: You are importing createRoot from "react-dom" which is not supported. You should instead import it from "react-dom/client".
+ok    panel shows 「出行时间区间」
+ok    panel shows 「出行人数」
+ok    panel shows 「出发地点」
+ok    panel shows 「目的地」
+ok    panel shows 「预算」
+ok    panel shows 「旅游类型」
+ok    panel shows 「主要目的（偏向）」
+ok    panel shows 「必去的景点」
+ok    panel shows 「想吃的食物」
+ok    panel shows 「出游人员」
+ok    panel shows 「应用到对话并生成计划」
+ok    「填入示例」button removed
+ok    「清空」button removed
+ok    no transport/preference/note fields
+ok    no days field
+ok    travel window restored
+ok    departure restored
+ok    destination restored
+ok    budget restored
+ok    must-visit sights restored
+ok    must-eat food restored
+ok    trip type radio = 特种兵
+ok    purpose radio = 均衡
+ok    profile row shows auto-computed age
+ok    profile row shows manual age
+ok    profile row shows energy level
+ok    two profile rows
+ok    add profile button exists
+ok    profile modal opened
+ok    name input present
+ok    birth month picker present (month picker)
+ok    energy radio group present
+ok    save button present
+ok    modal closed after save
+ok    new profile row added
+ok    edit button exists
+ok    edit modal opened
+ok    age auto-computed from birth month
+ok    age input disabled when birth set
+ok    birth month shown in editor
+ok    profiles persisted to localStorage
+ok    draft persisted with new fields
+Warning: You are importing createRoot from "react-dom" which is not supported. You should instead import it from "react-dom/client".
+ok    legacy profile key migrated to new key
+ok    apply button exists
+ok    prompt sent to session
+ok    prompt names the skill
+ok    prompt carries the travel window
+ok    prompt carries trip type
+ok    prompt carries main purpose
+ok    prompt carries must-visit sights
+ok    prompt carries must-eat food
+ok    prompt carries energy level
+ok    prompt excludes removed fields
+ok    no runtime errors
+
+✅ UI HARNESS PASSED
+ok    package name is publishable
+ok    no private flag
+ok    license declared
+ok    repository declared
+ok    publishConfig registry is npmjs
+ok    engines.dsh declared
+ok    dsh.bundle.patch declared
+ok    dsh.client declared
+ok    packaged file exists: index.js
+ok    packaged file exists: client.js
+ok    packaged file exists: cordis.patch.yml
+ok    packaged glob matches files: locale/*.json
+ok    packaged file exists: skills
+ok    packaged file exists: docs
+ok    packaged file exists: icon.svg
+ok    packaged file exists: index.json
+ok    export resolves: .
+ok    export resolves: ./client
+ok    export resolves: ./locale/*.json
+ok    export resolves: ./icon
+ok    export resolves: ./skills/*
+ok    syntax valid: index.js
+ok    syntax valid: client.js
+ok    locale en has meta.title
+ok    locale en has meta.description
+ok    locale en detail doc exists
+ok    locale zh has meta.title
+ok    locale zh has meta.description
+ok    locale zh detail doc exists
+ok    skill body present
+ok    skill body is non-empty
+ok    icon present
+ok    icon is svg
+ok    icon under 256 KiB
+
+✅ preflight passed
