@@ -12,7 +12,7 @@ found 0 vulnerabilities
 
   arco.bundle.cjs  402.0kb
 
-⚡ Done in 129ms
+⚡ Done in 113ms
 client.js written: 979591 bytes (css 567192 | bundle 411668 )
 
 > dsh-trip-planner-build@1.0.0 lint
