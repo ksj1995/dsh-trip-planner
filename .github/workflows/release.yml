@@ -109,24 +109,27 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.pkg.outputs.version }}
         run: |
-          set -euo pipefail
           # The release branch now holds the published code. Sync it back into
           # main (the released state) and develop (so the next cycle starts
           # from it). The pull requests are left for a human to merge.
+          # This step never fails the release: a missing sync pull request is
+          # not worth failing a published version over.
           for BASE in main develop; do
-            BODY="Sync the published code from the release branch into ${BASE}."
-            BODY="${BODY}"$'\n\n'"Created by the release pipeline. Tag: v${VERSION}"
-            EXISTING="$(gh pr list --repo "$GITHUB_REPOSITORY" --base "$BASE" --head release --state open --json number --jq '.[0].number // ""' 2>/dev/null || true)"
-            if [ -n "$EXISTING" ]; then
-              echo "A release -> $BASE pull request is already open (#$EXISTING)."
-              continue
+            TITLE="Release v${VERSION}"
+            BODY="Sync the published code from the release branch into ${BASE}. Created by the release pipeline. Tag: v${VERSION}"
+            PAYLOAD="$(node -e 'console.log(JSON.stringify({title:process.argv[1],head:"release",base:process.argv[2],body:process.argv[3]}))' "$TITLE" "$BASE" "$BODY")"
+            CODE="$(curl -sS -o response.json -w '%{http_code}' -X POST \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              -H "Content-Type: application/json" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/pulls" \
+              -d "${PAYLOAD}")"
+            echo "release -> ${BASE}: HTTP ${CODE}"
+            if [ "${CODE}" != "201" ]; then
+              head -c 400 response.json
+              echo
             fi
-            gh pr create --repo "$GITHUB_REPOSITORY" \
-              --base "$BASE" --head release \
-              --title "Release v${VERSION}" \
-              --body "${BODY}" \
-              || echo "::warning::could not open the release -> $BASE pull request"
-          done
+          done 2>&1 | tee -a ci-latest.log
 
       - name: Publish to npm
         if: ${{ inputs.publish_npm == true }}
