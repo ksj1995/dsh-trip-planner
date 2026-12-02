@@ -1,6 +1,13 @@
 name: release
 
 # Push to the `release` branch to build, verify, tag and publish.
+#
+# The branch model:
+#   develop  — day to day work; features land here
+#   release  — cut from develop, holds the code for the next version;
+#              pushing here publishes it
+#   main     — the released code, updated from release after a release
+#
 # The version in package.json is the single source of truth for the tag.
 on:
   push:
@@ -14,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: release-${{ github.ref }}
@@ -95,6 +103,30 @@ jobs:
               --title "${TAG}" \
               --generate-notes
           fi
+
+      - name: Open the sync pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.pkg.outputs.version }}
+        run: |
+          set -euo pipefail
+          # The release branch now holds the published code. Sync it back into
+          # main (the released state) and develop (so the next cycle starts
+          # from it). The pull requests are left for a human to merge.
+          for BASE in main develop; do
+            BODY="Sync the published code from the release branch into ${BASE}."
+            BODY="${BODY}"$'\n\n'"Created by the release pipeline. Tag: v${VERSION}"
+            EXISTING="$(gh pr list --repo "$GITHUB_REPOSITORY" --base "$BASE" --head release --state open --json number --jq '.[0].number // ""' 2>/dev/null || true)"
+            if [ -n "$EXISTING" ]; then
+              echo "A release -> $BASE pull request is already open (#$EXISTING)."
+              continue
+            fi
+            gh pr create --repo "$GITHUB_REPOSITORY" \
+              --base "$BASE" --head release \
+              --title "Release v${VERSION}" \
+              --body "${BODY}" \
+              || echo "::warning::could not open the release -> $BASE pull request"
+          done
 
       - name: Publish to npm
         if: ${{ inputs.publish_npm == true }}

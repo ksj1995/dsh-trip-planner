@@ -1,6 +1,6 @@
 # dsh-trip-planner
 
-[![ci](https://github.com/ksj1995/dsh-trip-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/ksj1995/dsh-trip-planner/actions/workflows/ci.yml) [![release](https://github.com/ksj1995/dsh-trip-planner/actions/workflows/release.yml/badge.svg)](https://github.com/ksj1995/dsh-trip-planner/releases)
+[![ci](https://github.com/ksj1995/dsh-trip-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/ksj1995/dsh-trip-planner/actions/workflows/ci.yml) [![release](https://github.com/ksj1995/dsh-trip-planner/actions/workflows/release.yml/badge.svg)](https://github.com/ksj1995/dsh-trip-planner/releases) [![changelog](https://img.shields.io/badge/changelog-1.0.0-blue)](CHANGELOG.md)
 
 
 面向 [DeepSeek Harness](https://github.com/DeepSeek-Harness)（DSH）的旅游规划插件。
@@ -19,6 +19,19 @@
 - **必去的景点 / 想吃的食物**：自由文本。点名的景点全部排入行程，点名的食物写进具体餐次。
 - **出游人员档案**：称呼、关系、出生年月、年龄、活力值、饮食忌口、备注。勾选即作为本次同行人员，人数随之计数；填了出生年月则年龄自动计算，没填则手动填写。
 - **应用到对话**：点击后把参数作为一条新消息发送到当前对话，Agent 加载 `travel-planner` skill 生成计划。
+
+## 开发
+
+日常开发在 `develop` 分支，`release` 分支负责发布，`main` 保存已发布的代码。
+
+```sh
+npm --prefix build install        # 首次
+npm --prefix build run bundle     # 改完源码后重建 client.js
+npm --prefix build run check      # lint + 测试
+```
+
+推送到 `release` 分支会自动打 tag、发布 GitHub Release 并刷新市场索引。
+完整说明见 [AGENTS.md](AGENTS.md)，发布流程见 [docs/RELEASING.md](docs/RELEASING.md)。
 
 ## 安装
 
