@@ -1,0 +1,86 @@
+{
+  "format": 1,
+  "title": {
+    "en": "ksj1995 · Travel Planner",
+    "zh": "ksj1995 · 旅游规划"
+  },
+  "metadata": {
+    "categories": {
+      "ui": {
+        "title": {
+          "en": "UI Enhancements",
+          "zh": "UI 增强"
+        }
+      },
+      "workflow": {
+        "title": {
+          "en": "Workflow & Productivity",
+          "zh": "工作流与效率"
+        }
+      }
+    },
+    "labels": {
+      "travel": {
+        "title": {
+          "en": "Travel",
+          "zh": "旅行"
+        }
+      },
+      "planning": {
+        "title": {
+          "en": "Planning",
+          "zh": "规划"
+        }
+      }
+    },
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-trip-planner",
+      "title": {
+        "en": "Travel Planner",
+        "zh": "旅游计划"
+      },
+      "description": {
+        "en": "Plan a trip from the DSH sidebar: set the travel window, trip type, purpose, must-visit sights and must-eat food, pick traveler profiles, then apply it to the conversation for a detailed day-by-day itinerary.",
+        "zh": "在 DSH 侧栏规划行程：设定出行时间区间、旅游类型、主要目的、必去景点与想吃食物，勾选同行人员档案，一键应用到对话，生成逐日详细旅游计划。"
+      },
+      "icon": "https://raw.githubusercontent.com/ksj1995/dsh-trip-planner/main/assets/icon-180.png",
+      "author": "ksj1995",
+      "homepage": "https://github.com/ksj1995/dsh-trip-planner",
+      "repository": {
+        "url": "https://github.com/ksj1995/dsh-trip-planner"
+      },
+      "metadata": {
+        "category": "ui",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "travel",
+          "trip-planner",
+          "itinerary",
+          "arco-design"
+        ],
+        "labels": [
+          "travel",
+          "planning"
+        ],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1796180588,
+          "source": {
+            "type": "npm",
+            "registry": "https://registry.npmjs.org/"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1"
+          }
+        }
+      ]
+    }
+  ]
+}
