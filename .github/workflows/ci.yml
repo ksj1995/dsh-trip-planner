@@ -7,9 +7,12 @@ on:
   pull_request:
     branches: [main, release]
 
+permissions:
+  contents: write
+
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   verify:
@@ -59,11 +62,10 @@ jobs:
         run: npm pack --dry-run 2>&1 | tee -a ci-latest.log
 
       # The log is committed to the `ci-logs` branch so a failure can be read
-      # without the GitHub API (for example from a plain https URL).
+      # from a plain https URL, without the GitHub API.
       - name: Publish the build log
         if: ${{ always() }}
         run: |
-          set -euo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p logs
@@ -75,7 +77,11 @@ jobs:
             echo "date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           } > logs/ci-meta.txt
           git fetch origin ci-logs 2>/dev/null || true
-          git checkout -B ci-logs origin/ci-logs 2>/dev/null || git checkout -B ci-logs
+          if git show-ref --verify --quiet refs/remotes/origin/ci-logs; then
+            git checkout -B ci-logs origin/ci-logs
+          else
+            git checkout -B ci-logs
+          fi
           git add --force logs/ci-latest.log logs/ci-meta.txt
           git commit -m "chore: CI log for ${{ github.sha }}" || true
-          git push origin ci-logs --force
+          git push origin ci-logs --force || echo "::warning::could not push the CI log"
