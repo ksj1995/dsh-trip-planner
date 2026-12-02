@@ -1,0 +1,210 @@
+
+added 146 packages, and audited 147 packages in 5s
+
+26 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+> dsh-trip-planner-build@1.0.0 bundle
+> esbuild entry.jsx --bundle --format=cjs --platform=browser --target=chrome110 --jsx=transform --external:react --external:react-dom --external:react-dom/client --external:react-dom/server --external:react/jsx-runtime --external:react/jsx-dev-runtime --minify --outfile=arco.bundle.cjs && node build-client.mjs
+
+
+  arco.bundle.cjs  401.9kb
+
+⚡ Done in 103ms
+client.js written: 979501 bytes (css 567192 | bundle 411578 )
+
+> dsh-trip-planner-build@1.0.0 lint
+> eslint entry.jsx logic.mjs --no-config-lookup --config eslint.config.mjs --rule "{\"no-unused-vars\":\"off\"}"
+
+
+> dsh-trip-planner-build@1.0.0 test
+> node test-logic.mjs && node harness-ui.mjs
+
+ok   start without time -> 00:00:00 => "2026-12-22 00:00:00"
+ok   end without time -> 23:59:59 => "2026-12-26 23:59:59"
+ok   explicit time kept => "2026-12-22 08:30:00"
+ok   explicit end time kept => "2026-12-26 23:59:59"
+ok   empty stays empty => ""
+ok   age from birth month => 32
+ok   no birth -> null age => null
+ok   manual age used when no birth => 31
+ok   birth wins over manual age => 32
+
+----- PROMPT -----
+First load the `travel-planner` skill and follow its planning modules and output format strictly.
+
+Form parameters:
+- Travelers: 2
+- Travel window: start 2026-12-22 00:00:00, end 2026-12-26 23:59:59
+- Departure: 北京
+- Destination: 京都
+- Budget: 8000 元/人
+- Travel type: Hardcore
+- Main purpose (leaning toward): Sights + food (balanced)
+- Must-visit sights: 清水寺、伏见稻荷大社
+- Must-eat food: 汤豆腐、鳗鱼饭
+- Traveler profiles:
+    - 张先生 (Self, age 32, energy: High, diet: 不吃辣, 摄影爱好者)
+    - 李女士 (Spouse, age 31, energy: Normal, diet: 少吃辛辣)
+
+Requirements:
+1. Derive the number of days from the travel window; do not ask the user. Every activity must fit inside the window.
+2. The travel type sets the overall pace: relaxed = easy pace, hardcore = early starts and full coverage. Per-person energy levels only fine-tune individual intensity within that pace.
+3. The main purpose sets the daily mix: sights = at least one sight per half day with shorter meals; food = proper meals and snacks woven through the day; sights + food (balanced) = sights in the morning, food around midday.
+4. Every must-visit sight must appear in the itinerary (you may flag other sights as optional, but never drop a must-visit one).
+5. Must-eat food must be placed in specific meals; dietary restrictions must be applied to every meal.
+6. Follow the skill output structure exactly: summary -> day-by-day tables -> six appendix tables -> closing reminders.
+7. Answer in English, using full tables and the required icons.
+------------------
+
+ok   prompt contains: travel-planner
+FAIL prompt missing: 出行时间区间
+FAIL prompt missing: 开始 2026-12-22 00:00:00
+FAIL prompt missing: 结束 2026-12-26 23:59:59
+FAIL prompt missing: 出行人数：2 人
+ok   prompt contains: 张先生
+ok   prompt contains: 李女士
+FAIL prompt missing: 活力值：高
+FAIL prompt missing: 活力值：正常
+FAIL prompt missing: 32 岁
+FAIL prompt missing: 31 岁
+ok   prompt contains: 不吃辣
+ok   prompt contains: 8000 元/人
+FAIL prompt missing: 天数由上述时间区间推算
+FAIL prompt missing: 旅游类型：特种兵
+FAIL prompt missing: 主要目的（偏向）：景+吃（均衡）
+FAIL prompt missing: 必去的景点：清水寺、伏见稻荷大社
+FAIL prompt missing: 想吃的食物：汤豆腐、鳗鱼饭
+ok   prompt excludes: 出行方式
+ok   prompt excludes: 旅行偏好
+ok   prompt excludes: 特别说明
+ok   prompt excludes: 行程天数
+FAIL prompt missing: 旅游类型：休闲
+FAIL prompt missing: 主要目的（偏向）：景点
+FAIL prompt missing: 主要目的（偏向）：美食
+
+16 FAILURE(S)
+ok    package name is publishable
+ok    no private flag
+ok    license declared
+ok    repository declared
+ok    publishConfig registry is npmjs
+ok    engines.dsh declared
+ok    dsh.bundle.patch declared
+ok    dsh.client declared
+ok    packaged file exists: index.js
+ok    packaged file exists: client.js
+ok    packaged file exists: cordis.patch.yml
+ok    packaged glob matches files: locale/*.json
+ok    packaged file exists: skills
+ok    packaged file exists: docs
+ok    packaged file exists: icon.svg
+ok    packaged file exists: index.json
+ok    export resolves: .
+ok    export resolves: ./client
+ok    export resolves: ./locale/*.json
+ok    export resolves: ./icon
+ok    export resolves: ./skills/*
+ok    syntax valid: index.js
+ok    syntax valid: client.js
+ok    locale en has meta.title
+ok    locale en has meta.description
+ok    locale en detail doc exists
+ok    locale zh has meta.title
+ok    locale zh has meta.description
+ok    locale zh detail doc exists
+ok    skill body present
+ok    skill body is non-empty
+ok    icon present
+ok    icon is svg
+ok    icon under 256 KiB
+
+✅ preflight passed
+ok    entry file exists
+ok    url is a github repository link
+ok    filename matches the url slug
+ok    name matches owner/repo
+ok    category is a known value
+ok    description.en present
+ok    description.en is a single line
+ok    description.en ends with a period
+ok    description.zh ends with a period
+ok    icon is hosted on github
+ok    icon is a raster image
+ok    tarball is a .tgz on github
+ok    repository declares a dsh.bundle manifest
+
+✅ market entry looks valid
+
+> dsh-trip-planner@1.0.0 prepack
+> node build/preflight.mjs
+
+ok    package name is publishable
+ok    no private flag
+ok    license declared
+ok    repository declared
+ok    publishConfig registry is npmjs
+ok    engines.dsh declared
+ok    dsh.bundle.patch declared
+ok    dsh.client declared
+ok    packaged file exists: index.js
+ok    packaged file exists: client.js
+ok    packaged file exists: cordis.patch.yml
+ok    packaged glob matches files: locale/*.json
+ok    packaged file exists: skills
+ok    packaged file exists: docs
+ok    packaged file exists: icon.svg
+ok    packaged file exists: index.json
+ok    export resolves: .
+ok    export resolves: ./client
+ok    export resolves: ./locale/*.json
+ok    export resolves: ./icon
+ok    export resolves: ./skills/*
+ok    syntax valid: index.js
+ok    syntax valid: client.js
+ok    locale en has meta.title
+ok    locale en has meta.description
+ok    locale en detail doc exists
+ok    locale zh has meta.title
+ok    locale zh has meta.description
+ok    locale zh detail doc exists
+ok    skill body present
+ok    skill body is non-empty
+ok    icon present
+ok    icon is svg
+ok    icon under 256 KiB
+
+✅ preflight passed
+npm notice
+npm notice 📦  dsh-trip-planner@1.0.0
+npm notice Tarball Contents
+npm notice 1.1kB LICENSE
+npm notice 4.4kB README.md
+npm notice 4.1kB README.zh.md
+npm notice 979.5kB client.js
+npm notice 66B cordis.patch.yml
+npm notice 66B docs/DETAIL.md
+npm notice 59B docs/DETAIL.zh.md
+npm notice 3.2kB docs/preview.svg
+npm notice 2.3kB docs/RELEASING.md
+npm notice 90.0kB docs/screenshot.png
+npm notice 1.0kB icon.svg
+npm notice 2.2kB index.js
+npm notice 2.2kB index.json
+npm notice 1.2kB locale/en.json
+npm notice 1.1kB locale/zh.json
+npm notice 2.2kB package.json
+npm notice 12.8kB skills/travel-planner.md
+npm notice Tarball Details
+npm notice name: dsh-trip-planner
+npm notice version: 1.0.0
+npm notice filename: dsh-trip-planner-1.0.0.tgz
+npm notice package size: 283.9 kB
+npm notice unpacked size: 1.1 MB
+npm notice shasum: 506e5979e4c1a039c877bb0bf0b77b1aaa7a2e72
+npm notice integrity: sha512-9toUzX7MTG9r/[...]ksHb4AyS/z9nw==
+npm notice total files: 17
+npm notice
+dsh-trip-planner-1.0.0.tgz
