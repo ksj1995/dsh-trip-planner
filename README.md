@@ -1,5 +1,8 @@
 # dsh-trip-planner
 
+[![ci](https://github.com/ksj1995/dsh-trip-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/ksj1995/dsh-trip-planner/actions/workflows/ci.yml) [![release](https://github.com/ksj1995/dsh-trip-planner/actions/workflows/release.yml/badge.svg)](https://github.com/ksj1995/dsh-trip-planner/releases)
+
+
 Travel planner for [DeepSeek Harness](https://github.com/DeepSeek-Harness) (DSH).
 
 Configure a trip in a left-sidebar panel — travel window, trip type, purpose, must-visit sights, must-eat food, and reusable traveler profiles — then apply everything to the conversation, where the bundled `travel-planner` skill turns it into a detailed day-by-day itinerary in a fixed, table-first format.
@@ -24,9 +27,14 @@ In the app, open **Plugins** → **Add plugin**, then install `dsh-trip-planner`
 From the command line:
 
 ```sh
-dsh plugin --profile <your-profile> add dsh-trip-planner
+dsh plugin --profile <your-profile> add github:ksj1995/dsh-trip-planner
 ```
 
+Or download the prebuilt package from the
+[latest release](https://github.com/ksj1995/dsh-trip-planner/releases/latest)
+and install the `dsh-trip-planner-<version>.tgz` file.
+
+The client bundle ships prebuilt, so installing never runs a build step.
 Restart after installing from the command line.
 
 ## Usage

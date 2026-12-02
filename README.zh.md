@@ -1,5 +1,8 @@
 # dsh-trip-planner
 
+[![ci](https://github.com/ksj1995/dsh-trip-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/ksj1995/dsh-trip-planner/actions/workflows/ci.yml) [![release](https://github.com/ksj1995/dsh-trip-planner/actions/workflows/release.yml/badge.svg)](https://github.com/ksj1995/dsh-trip-planner/releases)
+
+
 面向 [DeepSeek Harness](https://github.com/DeepSeek-Harness)（DSH）的旅游规划插件。
 
 在左侧栏面板里配置出行参数——时间区间、旅游类型、主要目的、必去景点、想吃的食物，以及可复用的出游人员档案——一键应用到对话，由内置的 `travel-planner` skill 生成逐日结构化旅游计划。
@@ -24,10 +27,13 @@
 命令行安装：
 
 ```sh
-dsh plugin --profile <你的 profile> add dsh-trip-planner
+dsh plugin --profile <你的 profile> add github:ksj1995/dsh-trip-planner
 ```
 
-命令行安装后需重启。
+也可以从 [最新版本](https://github.com/ksj1995/dsh-trip-planner/releases/latest) 下载预构建的
+`dsh-trip-planner-<版本号>.tgz` 直接安装。
+
+客户端产物已随包提供，安装过程**不需要执行任何构建**。命令行安装后需重启。
 
 ## 使用
 
