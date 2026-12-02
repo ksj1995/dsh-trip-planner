@@ -1,4 +1,4 @@
 commit: 3c44353a1c2a9b1ac27f1ace262373d41c66b9f3
-branch: develop
+branch: release
 result: 
-date: 2026-12-02T06:31:52Z
+date: 2026-12-02T06:32:04Z
