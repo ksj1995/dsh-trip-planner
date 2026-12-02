@@ -12,7 +12,7 @@ found 0 vulnerabilities
 
   arco.bundle.cjs  402.0kb
 
-⚡ Done in 92ms
+⚡ Done in 275ms
 client.js written: 979591 bytes (css 567192 | bundle 411668 )
 
 > dsh-trip-planner-build@1.0.0 lint
@@ -189,7 +189,7 @@ ok    icon under 256 KiB
 
 ✅ preflight passed
 
-> dsh-trip-planner@1.0.0 prepack
+> dsh-trip-planner@1.0.1 prepack
 > node build/preflight.mjs
 
 ok    package name is publishable
@@ -229,17 +229,17 @@ ok    icon under 256 KiB
 
 ✅ preflight passed
 npm notice
-npm notice 📦  dsh-trip-planner@1.0.0
+npm notice 📦  dsh-trip-planner@1.0.1
 npm notice Tarball Contents
 npm notice 1.1kB LICENSE
-npm notice 5.0kB README.md
-npm notice 4.7kB README.zh.md
+npm notice 5.6kB README.md
+npm notice 5.3kB README.zh.md
 npm notice 979.6kB client.js
 npm notice 66B cordis.patch.yml
 npm notice 66B docs/DETAIL.md
 npm notice 59B docs/DETAIL.zh.md
 npm notice 3.2kB docs/preview.svg
-npm notice 2.6kB docs/RELEASING.md
+npm notice 3.6kB docs/RELEASING.md
 npm notice 90.0kB docs/screenshot.png
 npm notice 1.0kB icon.svg
 npm notice 2.2kB index.js
@@ -250,12 +250,12 @@ npm notice 2.2kB package.json
 npm notice 12.8kB skills/travel-planner.md
 npm notice Tarball Details
 npm notice name: dsh-trip-planner
-npm notice version: 1.0.0
-npm notice filename: dsh-trip-planner-1.0.0.tgz
-npm notice package size: 284.3 kB
+npm notice version: 1.0.1
+npm notice filename: dsh-trip-planner-1.0.1.tgz
+npm notice package size: 285.0 kB
 npm notice unpacked size: 1.1 MB
-npm notice shasum: 8796f2e66bde5a7c8f45847abe3cccecda7211d8
-npm notice integrity: sha512-zx+6EKb1yXuio[...]hXJNXZNW5U4lg==
+npm notice shasum: 6d7083fe57af1a689b8f6b50dc53d06606b6bcdf
+npm notice integrity: sha512-UGfL2wirkGa+e[...]NXtzMYlG176TQ==
 npm notice total files: 17
 npm notice
-dsh-trip-planner-1.0.0.tgz
+dsh-trip-planner-1.0.1.tgz
