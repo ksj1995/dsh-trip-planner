@@ -1,5 +1,5 @@
 
-added 146 packages, and audited 147 packages in 2s
+added 146 packages, and audited 147 packages in 3s
 
 26 packages are looking for funding
   run `npm fund` for details
@@ -12,7 +12,7 @@ found 0 vulnerabilities
 
   arco.bundle.cjs  402.0kb
 
-⚡ Done in 125ms
+⚡ Done in 108ms
 client.js written: 979591 bytes (css 567192 | bundle 411668 )
 
 > dsh-trip-planner-build@1.0.0 lint
@@ -254,7 +254,7 @@ npm notice 66B cordis.patch.yml
 npm notice 66B docs/DETAIL.md
 npm notice 59B docs/DETAIL.zh.md
 npm notice 3.2kB docs/preview.svg
-npm notice 2.3kB docs/RELEASING.md
+npm notice 2.6kB docs/RELEASING.md
 npm notice 90.0kB docs/screenshot.png
 npm notice 1.0kB icon.svg
 npm notice 2.2kB index.js
@@ -267,10 +267,10 @@ npm notice Tarball Details
 npm notice name: dsh-trip-planner
 npm notice version: 1.0.0
 npm notice filename: dsh-trip-planner-1.0.0.tgz
-npm notice package size: 284.2 kB
+npm notice package size: 284.3 kB
 npm notice unpacked size: 1.1 MB
-npm notice shasum: 211f6851adcbc73be08c91263dec9b566b67047d
-npm notice integrity: sha512-nZ0Low/+Gxqat[...]QXu0wG684g8tA==
+npm notice shasum: 8796f2e66bde5a7c8f45847abe3cccecda7211d8
+npm notice integrity: sha512-zx+6EKb1yXuio[...]hXJNXZNW5U4lg==
 npm notice total files: 17
 npm notice
 dsh-trip-planner-1.0.0.tgz
