@@ -1,4 +1,4 @@
 commit: e687c84fe70155c00ac38066f64af36e85fbd47a
-branch: main
+branch: release
 result: 
-date: 2026-12-02T03:46:59Z
+date: 2026-12-02T03:47:06Z
