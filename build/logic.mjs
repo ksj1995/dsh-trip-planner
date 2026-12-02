@@ -60,7 +60,10 @@ const DICT = {
     tbd: 'TBD', unitPeople: 'p', rangePh: 'Pick start and end time',
   },
 };
-const LANG = (function () { try { const l = (navigator.language || '').toLowerCase(); return l.indexOf('zh') === 0 ? 'zh' : 'en'; } catch (e) { return 'zh'; } })();
+// The panel follows the browser language. `buildPrompt` can override it for a
+// single call, which keeps the generated prompt deterministic and testable
+// regardless of the machine locale.
+let LANG = (function () { try { const l = (navigator.language || '').toLowerCase(); return l.indexOf('zh') === 0 ? 'zh' : 'en'; } catch (e) { return 'zh'; } })();
 function L(k) { const d = DICT[LANG] || DICT.zh; return d[k] !== undefined ? d[k] : (DICT.zh[k] !== undefined ? DICT.zh[k] : k); }
 function fmt(k, n) { return L(k).replace('{n}', String(n)); }
 
@@ -170,7 +173,24 @@ function normalizeStamp(s, isEnd) {
 }
 
 // ---- prompt --------------------------------------------------------------
-function buildPrompt(form, profiles) {
+/**
+ * Build the message that is sent to the conversation.
+ *
+ * `lang` overrides the detected UI language for this call only. The panel
+ * passes nothing and follows the browser language; tests pass an explicit
+ * value so the result never depends on the machine locale.
+ */
+function buildPrompt(form, profiles, lang) {
+  const previous = LANG;
+  if (lang === 'zh' || lang === 'en') LANG = lang;
+  try {
+    return buildPromptIn(form, profiles);
+  } finally {
+    LANG = previous;
+  }
+}
+
+function buildPromptIn(form, profiles) {
   const sel = form.travelerIds.map((id) => profiles.find((p) => p.id === id)).filter(Boolean);
   const count = sel.length > 0 ? sel.length : (Number(form.people) || 0);
   const start = form.range && form.range[0] ? form.range[0] : '';

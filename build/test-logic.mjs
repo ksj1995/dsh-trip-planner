@@ -32,6 +32,7 @@ const prompt = buildPrompt(
     people: '', travelerIds: ['a', 'b'],
   },
   profiles,
+  'zh',
 );
 console.log('\n----- PROMPT -----\n' + prompt + '\n------------------\n');
 for (const needle of ['travel-planner', '出行时间区间', '开始 2026-12-22 00:00:00', '结束 2026-12-26 23:59:59', '出行人数：2 人', '张先生', '李女士', '活力值：高', '活力值：正常', '32 岁', '31 岁', '不吃辣', '8000 元/人', '天数由上述时间区间推算', '旅游类型：特种兵', '主要目的（偏向）：景+吃（均衡）', '必去的景点：清水寺、伏见稻荷大社', '想吃的食物：汤豆腐、鳗鱼饭']) {
@@ -45,10 +46,30 @@ for (const needle of ['出行方式', '旅行偏好', '特别说明', '行程天
 
 // trip type / purpose options
 for (const [form, expected] of [[{ tripType: 'relaxed' }, '旅游类型：休闲'], [{ mainPurpose: 'sight' }, '主要目的（偏向）：景点'], [{ mainPurpose: 'food' }, '主要目的（偏向）：美食']]) {
-  const p = buildPrompt({ range: ['', ''], from: '', to: '', budget: '', people: '', travelerIds: [], ...form }, []);
+  const p = buildPrompt({ range: ['', ''], from: '', to: '', budget: '', people: '', travelerIds: [], ...form }, [], 'zh');
   if (p.indexOf(expected) < 0) { failures++; console.log('FAIL prompt missing:', expected); }
   else console.log('ok   prompt contains:', expected);
 }
+
+
+// --- the prompt language is explicit, not ambient ----------------------------
+// The same form must produce an English prompt when English is requested,
+// whatever locale the machine happens to use.
+const promptEn = buildPrompt(
+  {
+    range: ['2026-12-22 00:00:00', '2026-12-26 23:59:59'], from: 'Beijing', to: 'Kyoto', budget: '8000 CNY/person',
+    tripType: 'hardcore', mainPurpose: 'both', mustSee: 'Kiyomizu-dera', mustEat: 'Tofu',
+    people: '', travelerIds: ['a'],
+  },
+  profiles,
+  'en',
+);
+for (const needle of ['Travelers: 1', 'Travel window: start 2026-12-22 00:00:00', 'Travel type: Hardcore', 'Must-visit sights: Kiyomizu-dera', 'energy: High', 'Beijing', 'Kyoto']) {
+  if (promptEn.indexOf(needle) < 0) { failures++; console.log('FAIL english prompt missing:', needle); }
+  else console.log('ok   english prompt contains:', needle);
+}
+if (promptEn.indexOf('出行时间区间') >= 0) { failures++; console.log('FAIL english prompt contains Chinese labels'); }
+else console.log('ok   english prompt excludes Chinese labels');
 
 console.log(failures === 0 ? '\nALL TESTS PASSED' : `\n${failures} FAILURE(S)`);
 process.exit(failures === 0 ? 0 : 1);
