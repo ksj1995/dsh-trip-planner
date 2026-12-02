@@ -40,7 +40,7 @@ if (!publishTimestamp && fromRegistry) {
   }
 }
 if (!publishTimestamp) {
-  console.warn('! no publish timestamp yet — set PUBLISH_TIMESTAMP or write build/.publish-timestamp after npm publish');
+  console.warn('! no publish timestamp yet — set PUBLISH_TIMESTAMP or write build/.publish-timestamp');
   publishTimestamp = Math.floor(Date.now() / 1000);
 }
 

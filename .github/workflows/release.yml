@@ -102,8 +102,16 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
+      - name: Record the release time
+        run: |
+          # The marketplace index advertises a publish time. The release is
+          # published from a GitHub Release, not from npm, so the pipeline
+          # records the time itself instead of asking a registry.
+          date -u +%s > build/.publish-timestamp
+          echo "recorded release time: $(cat build/.publish-timestamp)"
+
       - name: Refresh the marketplace index
-        run: node build/make-index.mjs --from-registry index.json
+        run: node build/make-index.mjs index.json
 
       - name: Publish the marketplace index
         env:

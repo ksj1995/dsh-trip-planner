@@ -30,10 +30,15 @@ The pipeline then:
 4. creates the annotated tag `v<version>` and pushes it
 5. creates the GitHub release with the `.tgz` attached
 6. publishes to npm when the `NPM_TOKEN` secret is present
-7. regenerates the marketplace index from the real npm publish time and
-   commits it to the `market-index` branch
+7. records the release time, regenerates the marketplace index from it and
+   commits the index to the `market-index` branch
 
-## Setting up npm publishing (optional)
+## npm publishing (optional, off by default)
+
+This plugin is distributed through GitHub, so the release tarball is the
+installable artifact and npm is not required. The npm step only runs when a
+workflow is started by hand with `publish_npm` checked, or when the
+`NPM_TOKEN` secret is present.
 
 npm requires account 2FA or a bypass-2FA granular token.
 
