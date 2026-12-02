@@ -1,6 +1,6 @@
 # dsh-trip-planner
 
-[![ci](https://github.com/ksj1995/dsh-trip-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/ksj1995/dsh-trip-planner/actions/workflows/ci.yml) [![release](https://github.com/ksj1995/dsh-trip-planner/actions/workflows/release.yml/badge.svg)](https://github.com/ksj1995/dsh-trip-planner/releases)
+[![ci](https://github.com/ksj1995/dsh-trip-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/ksj1995/dsh-trip-planner/actions/workflows/ci.yml) [![release](https://github.com/ksj1995/dsh-trip-planner/actions/workflows/release.yml/badge.svg)](https://github.com/ksj1995/dsh-trip-planner/releases) [![changelog](https://img.shields.io/badge/changelog-1.0.0-blue)](CHANGELOG.md)
 
 
 Travel planner for [DeepSeek Harness](https://github.com/DeepSeek-Harness) (DSH).
@@ -19,6 +19,18 @@ Configure a trip in a left-sidebar panel — travel window, trip type, purpose, 
 - **Must-visit sights & must-eat food** — free-text lists. Every named sight is scheduled, and every named dish is placed in a specific meal.
 - **Traveler profiles** — name, relation, birth year-month, age, energy level, dietary notes and remarks. Select profiles to travel with; the traveler count follows the selection. Age is computed from the birth month when given, and typed manually when it is not.
 - **Applies to the conversation** — one click sends the parameters as a new message in the active conversation; the agent loads the `travel-planner` skill and writes the plan.
+
+## Development
+
+`develop` is the branch for day-to-day work; `release` publishes; `main` holds the released code.
+
+```sh
+npm --prefix build install        # once
+npm --prefix build run bundle     # rebuild client.js after a source change
+npm --prefix build run check      # lint + tests
+```
+
+Pushing to `release` tags the version, publishes the GitHub release and refreshes the marketplace index. See [AGENTS.md](AGENTS.md) for the full guide and [docs/RELEASING.md](docs/RELEASING.md) for the release procedure.
 
 ## Install
 
