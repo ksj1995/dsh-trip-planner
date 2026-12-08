@@ -65,6 +65,16 @@ jobs:
       # read from a plain https URL, without the GitHub API. The release
       # workflow publishes its own files to the same branch; the shared script
       # keeps the two from overwriting each other.
+      - name: Record the run metadata
+        if: ${{ always() }}
+        run: |
+          {
+            echo "commit: ${{ github.sha }}"
+            echo "branch: ${{ github.ref_name }}"
+            echo "result: ${{ job.conclusion }}"
+            echo "date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } > ci-meta.txt
+
       - name: Publish the build log
         if: ${{ always() }}
         run: |
