@@ -17,32 +17,33 @@
 set -uo pipefail
 
 BRANCH="ci-logs"
-WORK="${RUNNER_TEMP:-/tmp}"
 
 if [ "$#" -lt 2 ]; then
   echo "usage: publish-log.sh <src>:<dst> [...] \"<commit message>\""
   exit 1
 fi
 
-PAIRS=()
-for arg in "$@"; do
+# The last argument is the commit message; everything before it is a
+# source:destination pair.
+MESSAGE="${!#}"
+ARGS=()
+for arg in "${@:1:$#-1}"; do
   case "$arg" in
-    *:*) PAIRS+=("$arg") ;;
+    *:*) ARGS+=("$arg") ;;
   esac
 done
-MESSAGE="${!#}"
-# drop the message from the pair list
-LAST_INDEX=$(( ${#PAIRS[@]} - 1 ))
-unset 'PAIRS[LAST_INDEX]'
 
-if [ "${#PAIRS[@]}" -eq 0 ]; then
+if [ "${#ARGS[@]}" -eq 0 ]; then
   echo "no files to publish"
   exit 1
 fi
 
-# Copy the sources outside the repository first: checking out the branch
-# below replaces the working tree, which would otherwise discard them.
-for pair in "${PAIRS[@]}"; do
+# Work outside the repository: the checkout below replaces the working tree,
+# which would otherwise discard the files we are about to publish.
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+
+for pair in "${ARGS[@]}"; do
   src="${pair%%:*}"
   dst="${pair##*:}"
   if [ -f "$src" ]; then
@@ -53,16 +54,22 @@ for pair in "${PAIRS[@]}"; do
 done
 
 for attempt in 1 2 3; do
-  git fetch -q origin "$BRANCH" 2>/dev/null || true
-  if git show-ref --verify --quiet "refs/remotes/origin/$BRANCH"; then
-    git checkout -B "$BRANCH" "origin/$BRANCH"
+  # An explicit refspec: the runner checks out with a shallow clone, so the
+  # remote-tracking ref for another branch is not there by default.
+  git fetch -q origin "+refs/heads/${BRANCH}:refs/remotes/origin/${BRANCH}" 2>/dev/null || true
+
+  # -f discards whatever the build left in the working tree; without it a
+  # modified file that differs between the two branches aborts the switch and
+  # the push never happens.
+  if git show-ref --verify --quiet "refs/remotes/origin/${BRANCH}"; then
+    git checkout -f -B "$BRANCH" "refs/remotes/origin/${BRANCH}" || true
   else
-    git checkout -B "$BRANCH"
+    git checkout -f -B "$BRANCH" || true
   fi
 
   mkdir -p logs
   ADDED=()
-  for pair in "${PAIRS[@]}"; do
+  for pair in "${ARGS[@]}"; do
     dst="${pair##*:}"
     cp "$WORK/$dst" "logs/$dst"
     ADDED+=("logs/$dst")
@@ -71,7 +78,9 @@ for attempt in 1 2 3; do
   git add --force "${ADDED[@]}"
   git commit -m "$MESSAGE" || true
 
-  if git push origin "$BRANCH"; then
+  # Push by explicit refspec so the step does not depend on the local branch
+  # name matching the remote one.
+  if git push origin "HEAD:refs/heads/${BRANCH}"; then
     echo "published to ${BRANCH}: ${ADDED[*]}"
     exit 0
   fi
