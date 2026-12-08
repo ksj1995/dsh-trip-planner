@@ -197,6 +197,11 @@ jobs:
       - name: Publish the build log
         if: ${{ always() }}
         run: |
+          # The marketplace step above checked out the market-index branch,
+          # which was created from an older commit and has no scripts/
+          # directory. Go back to the commit the workflow started from so the
+          # publisher is on disk.
+          git checkout -f "$GITHUB_SHA"
           bash scripts/publish-log.sh \
             "ci-latest.log:release-latest.log" \
             "release-meta.txt:release-meta.txt" \

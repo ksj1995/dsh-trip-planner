@@ -9,6 +9,16 @@ and the project uses [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [1.0.3] - 2026-12-08
+
+### Fixed
+
+- The release workflow publishes its build log again. The marketplace step
+  checks out the `market-index` branch, which was created from an older
+  commit and has no `scripts/` directory, so the publisher was missing from
+  the working tree when the log step ran. The step now returns to the
+  workflow's commit first.
+
 ## [1.0.2] - 2026-12-08
 
 Documentation and tooling. The plugin itself is unchanged.
@@ -84,7 +94,8 @@ First public release.
 - The package was renamed to `dsh-trip-planner`; storage keys under the old
   `@local/travel-planner` name are migrated automatically on first read.
 
-[Unreleased]: https://github.com/ksj1995/dsh-trip-planner/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/ksj1995/dsh-trip-planner/compare/v1.0.3...HEAD
+[1.0.3]: https://github.com/ksj1995/dsh-trip-planner/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/ksj1995/dsh-trip-planner/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/ksj1995/dsh-trip-planner/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/ksj1995/dsh-trip-planner/releases/tag/v1.0.0
