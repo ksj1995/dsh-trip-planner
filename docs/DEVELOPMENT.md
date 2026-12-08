@@ -178,17 +178,18 @@ release  ──── 推这里即发版 ──> tag + GitHub Release + 市场�
 | `release` | 下一个版本的代码 | 跑 CI **+ 完整发版** |
 | `main` | 已发布的代码 | 只跑 CI |
 
-另有三个**流水线自动写、永远不要手改**的分支：
+另有**流水线自动写、永远不要手改**的分支：
 
 | 分支 | 内容 | 用途 |
 |---|---|---|
 | `market-index` | `index/index.json` | format-1 市场索引，给 Discover 用 |
-| `ci-logs` | `logs/ci-*.log` | CI 日志，不用 API 也能读 |
-| `release-logs` | `logs/release-*.log` | 发版日志 |
+| `ci-logs` | `logs/ci-*.log` + `logs/release-*.log` | CI 与发版日志，不用 API 也能读 |
 
-> ⚠️ **`ci-logs` 和 `release-logs` 必须是两个分支。**
+> ⚠️ **两个流水线写同一个 `ci-logs` 分支，但写的文件不同**
+> （CI 写 `logs/ci-*`，发版写 `logs/release-*`），互不覆盖。
 > 曾经两个流水线都 `--force` 推同一个分支，结果谁后推谁覆盖谁，
-> 发版日志永远停在上一轮。**别合流。**
+> 发版日志永远停在上一轮。现在共用 `scripts/publish-log.sh`：
+> 它先重新 fetch 再提交，冲突时自动重试。**别改回 `--force`。**
 
 ---
 
@@ -343,7 +344,7 @@ git push origin release
 6  同步 main 与 develop（优先开 PR，被拒则直接推分支）
 7  记录发布时间到 build/.publish-timestamp
 8  重新生成 format-1 市场索引 → 推到 market-index 分支
-9  发布构建日志 → 推到 release-logs 分支
+9  发布构建日志 → 推到 ci-logs 分支（与 CI 日志同一个分支，不同文件）
 ```
 
 ### 6.4 验证发版成功
@@ -520,7 +521,7 @@ npm 现在要求 **账号 2FA** 或 **bypass 2FA 的 granular token**：
 | `could not read Username for 'https://github.com'` | HTTPS 没凭据 | 换 SSH 远程，或用 PAT |
 | `/settings/keys/new` → 404 | GitHub 改了路径 | 用 **`/settings/ssh/new`** |
 | 提交后 CI 报 `client.js differs from a fresh build` | 忘了重建或没提交产物 | `npm --prefix build run bundle` 后一起提交 |
-| 两个流水线的日志互相覆盖 | 共用一个 `--force` 推送的分支 | 拆成 `ci-logs` / `release-logs` |
+| 两个流水线的日志互相覆盖 | 都用 `--force` 推同一个分支 | 共用 `scripts/publish-log.sh`，各写各的文件 |
 | `git tag -a` 报 `unable to auto-detect email address` | runner 没有 git 身份 | checkout 后立刻 `git config user.name/email` |
 | 上游 CI 长时间 `in progress` 但一步没跑 | **排队**，不是卡住 | 同批 PR 一起看；跑完后耗时 40+ 分钟很正常 |
 
@@ -533,6 +534,13 @@ npm 现在要求 **账号 2FA** 或 **bypass 2FA 的 granular token**：
 | `Public registration is not allowed` | 在 CNPM（淘宝镜像）注册 | 去 **npmjs.com** 注册；镜像只是只读副本 |
 | `ERESOLVE could not resolve` | 依赖版本冲突 | 对齐版本（如 `@eslint/js@10` 配 `eslint@10`） |
 | `npm whoami` 没输出 | 本机 npm shim 失效（路径含空格） | 改用 `npm.cmd` |
+
+### 日志分支相关
+
+| 症状 | 原因 | 解决 |
+|---|---|---|
+| 发版日志停在上一轮 | 两个流水线用 `--force` 推同一分支，后推的覆盖先推的 | 共用 `scripts/publish-log.sh`：各写各的文件，先 fetch 再提交，冲突自动重试 |
+| 分支列表太长 | 每个流水线一个日志分支 | 合并成单个 `ci-logs`（不同文件不冲突） |
 
 ### 环境相关（本机实测）
 
@@ -585,12 +593,12 @@ curl -sL "https://github.com/<owner>/<repo>/actions/workflows/release.yml/badge.
 
 ```
 https://raw.githubusercontent.com/<owner>/<repo>/ci-logs/logs/ci-latest.log
-https://raw.githubusercontent.com/<owner>/<repo>/release-logs/logs/release-latest.log
+https://raw.githubusercontent.com/<owner>/<repo>/ci-logs/logs/release-latest.log
 ```
 
 ### 永远不要做的事
 
-- ❌ 手改 `main` / `release` 以外的自动分支（`market-index`、`ci-logs`、`release-logs`）
+- ❌ 手改 `main` / `release` 以外的自动分支（`market-index`、`ci-logs`、`ci-logs`）
 - ❌ 自己合并 awesome 目录的 PR
 - ❌ 手改 `skills/*.md` 里的规范正文（那是用户的原始规范，必须逐字保留）
 - ❌ 把 `client.js` 的构建产物从提交里剔除

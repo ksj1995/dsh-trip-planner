@@ -117,8 +117,7 @@ Two more branches are written by the pipeline, never by hand:
 | Branch | Content |
 | --- | --- |
 | `market-index` | The generated format-1 index, at `index/index.json`. |
-| `ci-logs` | The CI build log, readable without the GitHub API. |
-| `release-logs` | The release build log, readable without the GitHub API. |
+| `ci-logs` | The CI and release build logs, readable without the GitHub API. |
 
 ---
 
