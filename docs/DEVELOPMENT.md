@@ -344,7 +344,8 @@ git push origin release
 6  同步 main 与 develop（优先开 PR，被拒则直接推分支）
 7  记录发布时间到 build/.publish-timestamp
 8  重新生成 format-1 市场索引 → 推到 market-index 分支
-9  发布构建日志 → 推到 ci-logs 分支（与 CI 日志同一个分支，不同文件）
+9  发布构建日志 → 推到 ci-logs 分支（与 CI 日志同一个分支，不同文件；
+   发日志前先 `git checkout -f "$GITHUB_SHA"`，因为上一步切到了 market-index 分支
 ```
 
 ### 6.4 验证发版成功
