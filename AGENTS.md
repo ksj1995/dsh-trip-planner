@@ -39,6 +39,7 @@ assets/                     icon-180.png (market tile), screenshot-1.png
 docs/                       DETAIL.md, DETAIL.zh.md, screenshot.png, RELEASING.md
 market/data/plugins/        Entry file for the awesome-dsh-plugin catalogue
 build/                      Build pipeline: sources, tests, tooling
+docs/DEVELOPMENT.md           The full development and release playbook
 .github/workflows/          ci.yml and release.yml
 ```
 
