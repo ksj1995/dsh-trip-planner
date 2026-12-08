@@ -1,6 +1,6 @@
 {
   "name": "dsh-trip-planner",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "type": "module",
   "license": "MIT",
   "description": "Travel planner for DeepSeek Harness: configure the travel window, trip type, purpose, must-visit sights, must-eat food and traveler profiles in a left-sidebar panel, then apply them to the conversation, where the bundled travel-planner skill generates the itinerary in a fixed plan format.",
