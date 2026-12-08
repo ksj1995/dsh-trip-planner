@@ -9,6 +9,27 @@ and the project uses [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [1.0.2] - 2026-12-08
+
+Documentation and tooling. The plugin itself is unchanged.
+
+### Added
+
+- `docs/DEVELOPMENT.md`: the complete development and release playbook —
+  toolchain, branch model, build loop, local install, release procedure,
+  marketplace submission, optional npm publishing, and a troubleshooting table
+  built from the failures hit while building this plugin.
+- `scripts/publish-log.sh`: the shared publisher for the build log, used by
+  both workflows.
+
+### Changed
+
+- The CI and release build logs now share one `ci-logs` branch instead of
+  one branch each. The publisher fetches before it commits, forces the switch
+  so a dirty working tree cannot abort it, and retries on a concurrent push.
+- The publisher configures the git identity itself and the workflows write
+  the run metadata explicitly, so a failed publish cannot pass unnoticed.
+
 ## [1.0.1] - 2026-12-02
 
 Tooling and documentation only; the plugin itself is unchanged.
@@ -63,6 +84,7 @@ First public release.
 - The package was renamed to `dsh-trip-planner`; storage keys under the old
   `@local/travel-planner` name are migrated automatically on first read.
 
-[Unreleased]: https://github.com/ksj1995/dsh-trip-planner/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/ksj1995/dsh-trip-planner/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/ksj1995/dsh-trip-planner/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/ksj1995/dsh-trip-planner/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/ksj1995/dsh-trip-planner/releases/tag/v1.0.0
