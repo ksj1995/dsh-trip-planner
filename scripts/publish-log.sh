@@ -18,6 +18,12 @@ set -uo pipefail
 
 BRANCH="ci-logs"
 
+# A committer identity is required for the commit below. The runner does not
+# provide one by default, and a missing identity makes "git commit" fail —
+# which would silently publish nothing.
+git config user.name  "github-actions[bot]"
+git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
 if [ "$#" -lt 2 ]; then
   echo "usage: publish-log.sh <src>:<dst> [...] \"<commit message>\""
   exit 1
