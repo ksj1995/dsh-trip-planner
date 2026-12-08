@@ -12,7 +12,7 @@ found 0 vulnerabilities
 
   arco.bundle.cjs  402.0kb
 
-⚡ Done in 97ms
+⚡ Done in 86ms
 client.js written: 979591 bytes (css 567192 | bundle 411668 )
 
 > dsh-trip-planner-build@1.0.0 lint
@@ -189,7 +189,7 @@ ok    icon under 256 KiB
 
 ✅ preflight passed
 
-> dsh-trip-planner@1.0.3 prepack
+> dsh-trip-planner@1.0.4 prepack
 > node build/preflight.mjs
 
 ok    package name is publishable
@@ -229,7 +229,7 @@ ok    icon under 256 KiB
 
 ✅ preflight passed
 npm notice
-npm notice 📦  dsh-trip-planner@1.0.3
+npm notice 📦  dsh-trip-planner@1.0.4
 npm notice Tarball Contents
 npm notice 1.1kB LICENSE
 npm notice 5.8kB README.md
@@ -238,7 +238,7 @@ npm notice 979.6kB client.js
 npm notice 66B cordis.patch.yml
 npm notice 66B docs/DETAIL.md
 npm notice 59B docs/DETAIL.zh.md
-npm notice 21.4kB docs/DEVELOPMENT.md
+npm notice 21.5kB docs/DEVELOPMENT.md
 npm notice 3.2kB docs/preview.svg
 npm notice 3.8kB docs/RELEASING.md
 npm notice 90.0kB docs/screenshot.png
@@ -251,15 +251,15 @@ npm notice 2.2kB package.json
 npm notice 12.8kB skills/travel-planner.md
 npm notice Tarball Details
 npm notice name: dsh-trip-planner
-npm notice version: 1.0.3
-npm notice filename: dsh-trip-planner-1.0.3.tgz
+npm notice version: 1.0.4
+npm notice filename: dsh-trip-planner-1.0.4.tgz
 npm notice package size: 294.9 kB
 npm notice unpacked size: 1.1 MB
-npm notice shasum: 2f6bd5026197a690a2dfb53408cb14923558098e
-npm notice integrity: sha512-/aIzmu+J0Jr/c[...]eZagXr+iB7hWw==
+npm notice shasum: 31e7d3b818a6ad5df6e4ba5ee5960e5deb583f83
+npm notice integrity: sha512-FuWhVcwh+MAac[...]HG1arR++KG+FA==
 npm notice total files: 18
 npm notice
-dsh-trip-planner-1.0.3.tgz
+dsh-trip-planner-1.0.4.tgz
 release -> main: pull request HTTP 403
 {
   "message": "GitHub Actions is not permitted to create or approve pull requests.",
@@ -269,7 +269,7 @@ release -> main: pull request HTTP 403
 
 release -> main: updating the branch directly instead
 To https://github.com/ksj1995/dsh-trip-planner
-   4a1ef08..5b714ff  HEAD -> main
+   5b714ff..5d23d31  HEAD -> main
 release -> develop: pull request HTTP 403
 {
   "message": "GitHub Actions is not permitted to create or approve pull requests.",
@@ -279,4 +279,4 @@ release -> develop: pull request HTTP 403
 
 release -> develop: updating the branch directly instead
 To https://github.com/ksj1995/dsh-trip-planner
-   9b86791..5b714ff  HEAD -> develop
+   6b40310..5d23d31  HEAD -> develop
