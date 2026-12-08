@@ -20,7 +20,10 @@ Configure a trip in a left-sidebar panel — travel window, trip type, purpose, 
 - **Traveler profiles** — name, relation, birth year-month, age, energy level, dietary notes and remarks. Select profiles to travel with; the traveler count follows the selection. Age is computed from the birth month when given, and typed manually when it is not.
 - **Applies to the conversation** — one click sends the parameters as a new message in the active conversation; the agent loads the `travel-planner` skill and writes the plan.
 
+
 ## Development
+
+The complete workflow — toolchain, branching, build, release and marketplace submission — is documented in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 `develop` is the branch for day-to-day work; `release` publishes; `main` holds the released code.
 

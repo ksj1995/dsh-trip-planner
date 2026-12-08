@@ -25,7 +25,7 @@ Two branches are written by the pipeline, never by hand:
 | --- | --- |
 | `market-index` | The generated format-1 index, at `index/index.json`. |
 | `ci-logs` | The CI build log, readable without the GitHub API. |
-| `release-logs` | The release build log, readable without the GitHub API. |
+| `ci-logs` | The release build log, readable without the GitHub API. |
 
 ## Releasing
 
@@ -65,7 +65,7 @@ URL without the GitHub API:
 
 ```
 https://raw.githubusercontent.com/ksj1995/dsh-trip-planner/ci-logs/logs/ci-latest.log
-https://raw.githubusercontent.com/ksj1995/dsh-trip-planner/release-logs/logs/release-latest.log
+https://raw.githubusercontent.com/ksj1995/dsh-trip-planner/ci-logs/logs/release-latest.log
 ```
 
 ## npm publishing (optional, off by default)
